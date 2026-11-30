@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - TypeScript 7.0.2 (native compiler); the emitted JavaScript is identical to TypeScript 5.9.3's. vitest 5.1.2.
 - CI: actions/checkout 7.0.1, docker/setup-qemu-action 4.4.0, docker/setup-buildx-action 4.4.1,
   docker/build-push-action 7.4.0, all pinned by commit SHA.
+  `setup-qemu-action` runs with `cache-image: false`, so the binfmt image is never restored from the Actions cache.
 - Contract tests know continentept-mcp 1.0.0, which the Continente MCP add-on 1.0.7 pins. Its tools and input schemas
   are the same as 0.16.1. The only output change is the new `product_unavailable` error: a cart change for a product
   the website shows as unavailable is refused before anything is sent, with `mutation.outcome: not_applied`. Cesto
