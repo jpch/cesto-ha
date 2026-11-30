@@ -36,6 +36,9 @@ export const FIXTURE_SINCE: Record<string, string> = {
   // 0.14.0 (first kept: 0.15.0): prices per dose (detergents) and `Leve X Pague Y` as takePay.
   'search_products.dose': '0.15.0',
   'get_product.take_pay': '0.15.0',
+  // 1.0.0: a product the website shows as unavailable is refused before anything is sent.
+  'add_cart_item.product_unavailable': '1.0.0',
+  'set_cart_item_quantity.product_unavailable': '1.0.0',
 };
 /**
  * `<tool>.<case>~<version>`: the same case as `<tool>.<case>`, in the shape of that older version (and the ones
