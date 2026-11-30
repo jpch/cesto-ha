@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.0.7] - 2026-11-30
+### Changed
+- Node.js 26 (current LTS) in the image and in CI, instead of Node.js 22; `engines.node` is `>=26` and
+  `@types/node` follows the runtime major (26.6.11).
+- TypeScript 7.0.2 (native compiler); the emitted JavaScript is identical to TypeScript 5.9.3's. vitest 5.1.2.
+- CI: actions/checkout 7.0.1, docker/setup-qemu-action 4.4.0, docker/setup-buildx-action 4.4.1,
+  docker/build-push-action 7.4.0, all pinned by commit SHA.
+
 ## [2.0.6] - 2026-11-21
 ### Fixed
 - Pairing: an address without a port now gets the add-on port 8099 (`http://homeassistant.local` becomes

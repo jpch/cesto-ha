@@ -1,8 +1,8 @@
 ARG BUILD_FROM=ghcr.io/home-assistant/aarch64-base-debian:trixie
-FROM node:22-trixie-slim AS node
+FROM node:26-trixie-slim AS node
 
 # API server: install, type-check, test and build on the target architecture.
-FROM node:22-trixie-slim AS server
+FROM node:26-trixie-slim AS server
 WORKDIR /src
 COPY server/package.json server/package-lock.json ./
 RUN npm ci
@@ -11,7 +11,7 @@ RUN npm run typecheck && npm test && npm run build && npm prune --omit=dev
 
 FROM ${BUILD_FROM}
 
-# Node.js 22 from the official image (same Debian release, glibc).
+# Node.js 26 from the official image (same Debian release, glibc).
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \

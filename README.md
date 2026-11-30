@@ -100,7 +100,7 @@ docker build -t cesto:test cesto
 docker run --rm --entrypoint node -w /opt/smoke cesto:test smoke.mjs
 ```
 
-- `cesto/server/`: Node.js 22, TypeScript, Fastify, `node:sqlite`; user-facing text in `web/i18n/*.json`.
+- `cesto/server/`: Node.js 26, TypeScript, Fastify, `node:sqlite`; user-facing text in `web/i18n/*.json`.
 - How Cesto stays compatible with the `continentept-mcp` version the Continente MCP add-on pins:
   [docs/upstream-updates.md](docs/upstream-updates.md).
 - CI builds `aarch64` and `amd64`, runs the tests and the smoke test, and publishes `ghcr.io/jpch/{arch}-cesto`.
