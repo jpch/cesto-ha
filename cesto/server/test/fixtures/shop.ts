@@ -42,7 +42,8 @@ export class FakeShop implements McpTransport {
       case 'set_cart_item_quantity': {
         const id = String(args.productId);
         if (this.unknownFor.has(id)) { this.cart.set(id, Number(args.quantity)); return { status: 'error', error: { code: 'timeout', message: 'timeout' }, mutation: { outcome: 'unknown', recovery: { action: this.recoveryAction, automaticReplay: false } } } as ToolResult; }
-        if (this.notAppliedFor.has(id)) return { status: 'error', error: { code: 'unavailable', message: 'x' }, mutation: { outcome: 'not_applied' } } as ToolResult;
+        // continentept-mcp 1.0.0 refuses a product the website shows as unavailable before sending anything.
+        if (this.notAppliedFor.has(id)) return { status: 'error', error: { code: 'product_unavailable', message: 'x', retryable: false }, mutation: { outcome: 'not_applied' } } as ToolResult;
         if (!this.dropFor.has(id)) this.cart.set(id, Number(args.quantity));
         return { status: 'success', data: {}, mutation: { outcome: 'confirmed' } } as ToolResult;
       }

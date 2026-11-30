@@ -28,10 +28,21 @@ describe('upstream tool snapshot', () => {
       for (const name of names.filter(n => !ALLOWED_TOOLS.includes(n))) expect(isForbidden(name), `${name} in ${snap.version}`).toBe(true);
     }
   });
+  it('1.0.0 has the tools and input schemas of 0.16.1; output schemas differ only by the product_unavailable error code', () => {
+    expect(snapshot.version).toBe('1.0.0');
+    expect(SNAPSHOTS.map(s => s.version)).toEqual(['1.0.0', '0.13.0', '0.15.0', '0.16.1']);
+    const v0161 = SNAPSHOTS.find(s => s.version === '0.16.1')!;
+    const d = diff(v0161.tools, snapshot.tools);
+    expect(d.added).toEqual([]);
+    expect(d.removed).toEqual([]);
+    expect(d.changed.every(c => c.parts.join() === 'outputSchema')).toBe(true);
+    const without = (v: unknown): unknown => JSON.parse(JSON.stringify(v, (_k, x) => (Array.isArray(x) ? x.filter(y => y !== 'product_unavailable') : x)));
+    expect(without(snapshot.tools)).toEqual(without(v0161.tools));
+    expect(JSON.stringify(v0161.tools)).not.toContain('product_unavailable');
+  });
   it('0.16.1 has exactly the tools and schemas of 0.15.0 (only descriptions changed)', () => {
-    expect(snapshot.version).toBe('0.16.1');
-    expect(SNAPSHOTS.map(s => s.version)).toEqual(['0.16.1', '0.13.0', '0.15.0']);
-    expect(diff(SNAPSHOTS.find(s => s.version === '0.15.0')!.tools, snapshot.tools)).toEqual({ added: [], removed: [], changed: [] });
+    const v0161 = SNAPSHOTS.find(s => s.version === '0.16.1')!;
+    expect(diff(SNAPSHOTS.find(s => s.version === '0.15.0')!.tools, v0161.tools)).toEqual({ added: [], removed: [], changed: [] });
   });
   it('0.15.0 adds and removes no tool compared with 0.13.0; the coupon tools stay forbidden', () => {
     const d = diff(SNAPSHOTS.find(s => s.version === '0.13.0')!.tools, SNAPSHOTS.find(s => s.version === '0.15.0')!.tools);
@@ -85,6 +96,13 @@ describe('recorded fixtures', () => {
     for (const f of old) {
       expect(FIXTURES, f).toContain(f.replace(/~0\.13\.0$/, ''));
       expect(validatorIn(snapshot, f.split('.')[0]!, 'outputSchema')(JSON.parse(raw(f))), f).toBe(false);
+    }
+  });
+  it('the 1.0.0-only fixtures really are new (0.16.1 rejects product_unavailable)', () => {
+    const v0161 = SNAPSHOTS.find(s => s.version === '0.16.1')!;
+    for (const f of ['add_cart_item.product_unavailable', 'set_cart_item_quantity.product_unavailable']) {
+      expect(validatorIn(v0161, f.split('.')[0]!, 'outputSchema')(JSON.parse(raw(f))), f).toBe(false);
+      expect(validatorIn(snapshot, f.split('.')[0]!, 'outputSchema')(JSON.parse(raw(f))), f).toBe(true);
     }
   });
   it('the adapters read the 0.13.0 and the 0.15.0 shape of each case alike', () => {
@@ -158,6 +176,11 @@ describe('adapters (src/mcp/upstream.ts) on recorded shapes', () => {
     // 0.13.0: recovery may point at list_coupons; the outcome is still unknown and Cesto only reads the cart.
     expect(up.mutationOutcome(fx('set_cart_item_quantity.unknown_coupons'))).toBe('unknown');
     expect(up.mutationOutcome(fx('set_cart_item_quantity.not_applied'))).toBe('not_applied');
+    // 1.0.0: an unavailable product is refused before anything is sent; a refusal carries the website's reason.
+    expect(up.mutationOutcome(fx('add_cart_item.product_unavailable'))).toBe('not_applied');
+    expect(up.mutationOutcome(fx('set_cart_item_quantity.product_unavailable'))).toBe('not_applied');
+    expect(up.mutationOutcome(fx('set_cart_item_quantity.rejected'))).toBe('not_applied');
+    expect(up.isNotAuthenticated(fx('set_cart_item_quantity.product_unavailable'))).toBe(false);
     expect(up.mutationOutcome({ status: 'success', data: {} })).toBe('unknown');
     expect(up.mutationOutcome({ status: 'success', simulated: true })).toBe('simulated');
   });

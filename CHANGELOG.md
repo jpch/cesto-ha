@@ -4,6 +4,12 @@ All notable changes to this add-on are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+### Changed
+- Contract tests know continentept-mcp 1.0.0, which the Continente MCP add-on 1.0.7 pins. Its tools and input schemas
+  are the same as 0.16.1. The only output change is the new `product_unavailable` error: a cart change for a product
+  the website shows as unavailable is refused before anything is sent, with `mutation.outcome: not_applied`. Cesto
+  already reads that as a line that was not added and reports it after the cart check, so Cesto itself is unchanged
+  and needs no new release. The 0.16.1 snapshot is kept for add-ons that still pin it.
 
 ## [2.0.7] - 2026-11-30
 ### Changed

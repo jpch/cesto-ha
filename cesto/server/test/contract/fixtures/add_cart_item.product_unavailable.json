@@ -1,0 +1,13 @@
+{
+  "result": {
+    "status": "error",
+    "error": {
+      "code": "product_unavailable",
+      "message": "Continente cannot sell this product right now: the website shows it as unavailable. Nothing was sent to the cart. Suggest an alternative to the user.",
+      "retryable": false
+    },
+    "mutation": {
+      "outcome": "not_applied"
+    }
+  }
+}
