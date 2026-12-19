@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "fastify": "5.12.8",
+    "fastify": "5.12.10",
     "qrcode-generator": "2.0.4"
   },
   "devDependencies": {
