@@ -21,7 +21,7 @@ configuration:
     description: Conectores de supermercado ativos. Por agora só continente.
   continente_mcp_url:
     name: URL do Continente MCP
-    description: "Opcional. Deixe vazio para encontrar o add-on Continente MCP automaticamente. Exemplo: http://<host>:8100/mcp"
+    description: "Opcional. Deixe vazio para encontrar o add-on Continente MCP automaticamente. Exemplos: http://<código-do-repositório>-continente-mcp:8100/mcp (nome interno do add-on, porta 8100 por predefinição) ou http://<endereço-do-home-assistant>:8101/mcp (servidor do Home Assistant, porta publicada 8101 por predefinição)"
   continente_mcp_token:
     name: Token do Continente MCP
     description: "Opcional. Deixe vazio: o Cesto cria o seu próprio token e pede aprovação na página do Continente MCP (compare a impressão digital)."

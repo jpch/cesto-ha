@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.0.8] - 2026-12-29
+### Changed
+- Documentation and the English and Portuguese `continente_mcp_url` descriptions now distinguish the internal
+  Continente MCP endpoint (port 8100) from the published Home Assistant host port (8101 by default).
+  Connection behavior is unchanged.
+
 ## [2.0.7] - 2026-11-30
 ### Changed
 - Node.js 26 (current LTS) in the image and in CI, instead of Node.js 22. The image adds `libatomic1`, which

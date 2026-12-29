@@ -62,8 +62,22 @@ into an empty add-on).
 | `remote_cart` | `false` | Also allow the cart, promotions and photos away from home through Home Assistant ingress. |
 | `ai_provider`, `ai_api_key`, `ai_model` | `none` | Optional OpenAI or Anthropic for promotion suggestions. With `none` nothing leaves the server. |
 | `connectors` | `continente` | Enabled supermarkets. |
-| `continente_mcp_url`, `continente_mcp_token` | empty | Override the Continente MCP discovery or token request. |
+| `continente_mcp_url`, `continente_mcp_token` | empty | Override the Continente MCP discovery or token request. See [Continente MCP URL override](#continente-mcp-url-override). |
 | `log_level` | `info` | |
+
+### Continente MCP URL override
+
+Leave `continente_mcp_url` empty to discover the Continente MCP add-on automatically through
+`/share/continente-mcp/endpoint.json`. Discovery uses the internal hostname and container port advertised by that
+add-on (8100 by default). If discovery fails, Cesto reports that the add-on was not found; it has no fallback URL.
+
+To override discovery, use one of these addresses:
+
+- Internal add-on network: `http://<repository-hash>-continente-mcp:8100/mcp`.
+- Home Assistant host: `http://<home-assistant-address>:8101/mcp`, the default published port of Continente MCP 1.0.10
+  and later. If you remapped the published port, use your configured port.
+
+An explicit override takes precedence and is not changed automatically.
 
 ## Home Assistant entities
 

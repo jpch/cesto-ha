@@ -21,7 +21,7 @@ configuration:
     description: Supermarket connectors to enable. Today only continente.
   continente_mcp_url:
     name: Continente MCP URL
-    description: "Optional. Leave empty to find the Continente MCP add-on automatically. Example: http://<host>:8100/mcp"
+    description: "Optional. Leave empty to find the Continente MCP add-on automatically. Examples: http://<repository-hash>-continente-mcp:8100/mcp (internal add-on hostname, default port 8100) or http://<home-assistant-address>:8101/mcp (Home Assistant host, published port 8101 by default)"
   continente_mcp_token:
     name: Continente MCP token
     description: "Optional. Leave empty: Cesto creates its own token and asks for approval on the Continente MCP page (compare the fingerprint)."
